@@ -143,6 +143,57 @@ A configurable risk assessment engine supporting:
 
 ---
 
+## User Roles and Actors
+
+NEXUS distinguishes **personas** (representative user types described by their goals, needs, and responsibilities) from **actors** (any human, external system, or automated process that interacts with the platform).
+
+### Personas
+
+| Persona | Summary | Primary access expectation |
+|---|---|---|
+| Merchant Owner | Primary business representative responsible for managing a merchant organization, its users, and payment activity | Restricted to their own merchant organization |
+| Merchant Finance Manager | Finance-focused user responsible for monitoring payments, refunds, fees, and settlements | Merchant-scoped financial read access |
+| Platform Administrator | Internal NEXUS operator responsible for platform-level administration | Privileged administrative access with audit logging |
+| Finance / Reconciliation Operator | Internal finance operations user responsible for checking whether financial records agree | Financial operations access, separated from ledger mutation |
+| Support / Operations Agent | Support user who investigates merchant or payment issues without unrestricted financial privileges | Limited support access, read-only by default |
+
+A single person may hold more than one role in a small demonstration environment, but permissions are granted by role and organization scope rather than assumed from a person's job title.
+
+### Human actors
+
+| Actor | Related persona | Main interactions |
+|---|---|---|
+| Merchant user | Merchant Owner | Manage merchant profile; initiate and inspect payments |
+| Merchant finance user | Merchant Finance Manager | Inspect payments, refunds, and settlement information |
+| Platform administrator | Platform Administrator | Review onboarding; manage merchant status and platform users |
+| Reconciliation operator | Finance / Reconciliation Operator | Run and inspect reconciliation; investigate discrepancies |
+| Support agent | Support / Operations Agent | Search and inspect operational records; add investigation notes |
+
+### External system actors
+
+| Actor | Description |
+|---|---|
+| Payment Provider Simulator | Simulates an external payment provider, returning approved, declined, or failed outcomes with deterministic scenarios |
+| Merchant Client / Demo Application | A simulated merchant integration or frontend client that calls NEXUS APIs |
+| Identity Provider (if externalized) | Provides authentication or identity services and may issue identity tokens |
+
+### Automated actors and processes
+
+| Actor / process | Responsibility |
+|---|---|
+| Payment Processing Worker | Advances payment processing by coordinating the required domain operations |
+| Ledger Posting Handler | Creates balanced ledger postings and enforces accounting invariants |
+| Settlement Scheduler | Identifies eligible transactions and initiates settlement processing |
+| Settlement Worker | Calculates and records settlement results with traceability |
+| Reconciliation Engine | Compares internal records with simulated provider and settlement records |
+| Outbox Publisher | Publishes committed domain events to the message broker |
+| Event Consumers | Update projections or trigger downstream workflows idempotently |
+| Observability / Alerting System | Reports operational health and failures without exposing secrets or sensitive data |
+
+> These are logical actors and processes. They do not necessarily map one-to-one to deployable services; deployment boundaries are an architectural decision. See [`docs/product/personas-and-actors.md`](docs/product/personas-and-actors.md) for full goals, responsibilities, journeys, and open questions.
+
+---
+
 ## Architecture
 
 NEXUS follows Domain-Driven Design principles and an event-driven microservices architecture.
@@ -323,8 +374,8 @@ The project is implemented incrementally through the following milestones.
 
 | Phase | Milestone | Status |
 |---|---|---|
-| 0 | Product discovery and domain modeling | Planned |
-| 1 | Repository and infrastructure foundation | Planned |
+| 0 | Product discovery and domain modeling | Done |
+| 1 | Repository and infrastructure foundation | In Progress |
 | 2 | Identity and merchant management | Planned |
 | 3 | Account management and financial ledger | Planned |
 | 4 | Payment lifecycle and provider simulation | Planned |

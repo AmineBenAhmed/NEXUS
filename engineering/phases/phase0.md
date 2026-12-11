@@ -1,4 +1,4 @@
-# Phase 01 — Product Definition & Domain Discovery
+# Phase 0 — Product Definition & Domain Discovery
 
 **Status:** Planned  
 **Objective:** Turn the NEXUS idea into a bounded, testable product specification before creating services.
