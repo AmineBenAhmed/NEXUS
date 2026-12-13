@@ -476,6 +476,7 @@ nexus/
 
 The `docs/` directory will contain:
 
+- Product discovery documents (personas, actors, business goals).
 - C4 architecture diagrams.
 - Domain models and context maps.
 - Architecture Decision Records (ADRs).

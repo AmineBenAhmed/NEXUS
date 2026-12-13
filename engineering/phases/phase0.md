@@ -91,6 +91,7 @@ Review and validate the following invariants:
 | Deliverable | Description |
 |---|---|
 | Product Requirements Document | Product goals, personas, requirements, scope, and user journeys. |
+| Business Goals & Expected Outcomes | Business goals, capabilities, expected outcomes, and success measures. |
 | Domain Glossary | Shared business terminology and definitions. |
 | C4 Context Diagram | External actors, systems, and NEXUS boundaries. |
 | C4 Container Diagram | Initial logical application architecture. |

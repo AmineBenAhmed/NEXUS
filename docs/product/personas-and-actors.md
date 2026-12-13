@@ -16,6 +16,8 @@ It distinguishes:
 - **Personas:** Representative user types, described by their goals, needs, and responsibilities.
 - **Actors:** Any human user, external system, or automated process that interacts with NEXUS.
 
+Related documents: [Business Goals & Expected Outcomes](./business-goals-and-expected-outcomes.md).
+
 This document is an initial product-design artifact. It does not, by itself, define final authorization rules or prove that every listed capability has been implemented.
 
 ## 2. Product Context
@@ -264,9 +266,9 @@ The following assumptions need confirmation during product definition:
 
 Questions to resolve:
 
-- Can a merchant owner invite and manage additional merchant users in the first release?
+- ~~Can a merchant owner invite and manage additional merchant users in the first release?~~ **Resolved:** A Merchant Owner manages authorized users within their own organization as a first-release P0 capability (see [`business-goals-and-expected-outcomes.md`](./business-goals-and-expected-outcomes.md), BG-04).
 - Is merchant onboarding approval always manual, or can some applications be automatically accepted?
-- Which roles may initiate refunds, and are approval limits required?
+- Which roles may initiate refunds, and are approval limits required? This question is tracked here as the canonical source.
 - Can a reconciliation operator resolve a discrepancy, or only record a proposed resolution?
 - Will support agents see full payment details or only a redacted operational view?
 - Will authentication be handled by an internal identity service or an external identity provider?
