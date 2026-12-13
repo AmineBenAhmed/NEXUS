@@ -320,20 +320,6 @@ Update this table as NEXUS progresses. Link each item to the relevant tests, rep
 | BG-07 | Distributed trace, dashboards, and logging review | To be added | Planned |
 | BG-08 | Reproducible load-test and resilience reports | To be added | Planned |
 
-## 8. Open Questions
-
-Resolve these questions before treating the goals and measures as final:
-
-- What exact payment lifecycle and payment states are required in the first release?
-- Which fees, adjustments, and timing rules apply to the simulated settlement calculation?
-- What source format will the reconciliation engine compare against: generated provider transactions, settlement files, or both?
-- Which merchant roles may initiate refunds, and are approval limits needed? (Canonical tracking: [`personas-and-actors.md`](./personas-and-actors.md) §7.)
-- Which failure scenarios are mandatory for the first release?
-- What representative workload should be used for the initial performance baseline?
-- Which metrics and latency percentiles should be reported?
-
-Record decisions in the Product Requirements Document or relevant Architecture Decision Records.
-
 ## 9. Phase 0 Review Checklist
 
 - [ ] Product vision is clear and consistent with the project scope.
